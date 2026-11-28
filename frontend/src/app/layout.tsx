@@ -30,9 +30,9 @@ export const metadata: Metadata = {
             "面向法律专业人士的 AI 工作台，支持文档分析、合同审阅与法律文书起草。",
         images: [
             {
-                url: "/link-image.jpg",
+                url: "/brand/linkmai-og.jpg",
                 width: 1200,
-                height: 651,
+                height: 630,
                 alt: uiText("灵迈 LinkMai"),
             },
         ],
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         title: "灵迈 LinkMai · 法律 AI 工作台",
         description:
             "面向法律专业人士的 AI 工作台，支持文档分析、合同审阅与法律文书起草。",
-        images: ["/link-image.jpg"],
+        images: ["/brand/linkmai-og.jpg"],
     },
 };
 

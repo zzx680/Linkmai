@@ -1,9 +1,7 @@
 "use client";
 
 import { useRef, type RefObject } from "react";
-import { SvgAssetIcon } from "@/app/components/ui/svg-asset-icon";
-import quickActionsIcon from "../../../../public/icons/features/quick-actions.svg";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Sparkles } from "lucide-react";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import { LinkMaiIcon, LIQUID_GLASS_HOVER_CLASS, LIQUID_GLASS_SUBTLE_CLASS } from "@linkmai/ui";
@@ -91,11 +89,10 @@ export function InitialView({
                     <div className="flex flex-col items-center">
                         <div className="group relative flex h-5 items-center justify-center">
                             <span className="flex items-center gap-1.5 text-xs font-medium text-gray-800">
-                                <SvgAssetIcon
-                                    src={quickActionsIcon}
-                                    width={14}
-                                    height={14}
+                                <Sparkles
                                     aria-hidden="true"
+                                    focusable="false"
+                                    strokeWidth={1.75}
                                     className="h-3.5 w-3.5 shrink-0"
                                 />
                                 {zhCN.assistant.quickActions}

@@ -1,9 +1,20 @@
-import { SvgAssetIcon, type SvgAssetIconProps } from "@/app/components/ui/svg-asset-icon";
-import history from "../../../../public/icons/features/history.svg";
+import { History } from "lucide-react";
+import type { LucideProps } from "lucide-react";
 
-type IconProps = Omit<SvgAssetIconProps, "width" | "height">;
-
-/** History icon uses the same immediate, cacheable loading as other UI icons. */
-export function HistorySkeuoIcon(props: IconProps) {
-    return <SvgAssetIcon src={history} {...props} />;
+/** History mark, drawn like every other UI icon: one line weight, current colour. */
+export function HistorySkeuoIcon({
+    className,
+    strokeWidth = 1.75,
+    ...props
+}: LucideProps) {
+    return (
+        <History
+            aria-hidden="true"
+            focusable="false"
+            data-icon="history"
+            strokeWidth={strokeWidth}
+            className={className ? `shrink-0 ${className}` : "shrink-0"}
+            {...props}
+        />
+    );
 }

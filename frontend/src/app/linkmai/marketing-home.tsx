@@ -14,25 +14,21 @@ const ecosystem = ["GitHub", "DeepSeek", "Next.js", "PostgreSQL", "Docker", "阿
 
 const features = [
     {
-        kicker: "01 / ASSISTANT",
         title: "助手",
         body: "读材料、找依据、给引用。把问题问在一份案卷里，而不是散落的聊天记录里。",
         shot: "assistant" as const,
     },
     {
-        kicker: "02 / PROJECTS",
         title: "项目",
         body: "每份合同、每个客户、每次审阅都留在同一个项目里；对话、文件和结论不脱节。",
         shot: "projects" as const,
     },
     {
-        kicker: "03 / TABULAR REVIEW",
         title: "表格审阅",
         body: "把几十份合同摊成一张表。每个结论都能回到原文的具体页码和句子。",
         shot: "table" as const,
     },
     {
-        kicker: "04 / WORKFLOWS",
         title: "工作流",
         body: "把重复的审阅、比对、清单和起草固化成可复用的流程，下一次直接运行。",
         shot: "workflow" as const,
@@ -283,7 +279,6 @@ export function MarketingHome() {
                     </div>
                     <div className={styles.heroVeil} aria-hidden="true" />
                     <div className={styles.heroInner}>
-                        <p className={styles.eyebrow}>LINKMAI / OPEN-SOURCE LEGAL AI</p>
                         <h1>法律 AI，<br />真正属于你。</h1>
                         <p className={styles.heroLead}>审阅、检索、起草、交付，在同一份案卷里完成。代码开源，文件留在你的存储，模型由你决定。</p>
                         <div className={styles.heroActions}>
@@ -320,7 +315,7 @@ export function MarketingHome() {
                 <section className={styles.section} id="community">
                     <h2 className={styles.displayTitle}>开源，写在每一行。</h2>
                     <dl className={styles.metrics}>
-                        <div><dt>开源许可证</dt><dd>AGPL-3.0</dd></div>
+                        <div><dt>开源许可证</dt><dd>AGPL 3.0</dd></div>
                         <div><dt>可自托管</dt><dd>100%</dd></div>
                         <div><dt>核心工作流</dt><dd>04</dd></div>
                         <div><dt>交付格式</dt><dd>Word / WPS</dd></div>
@@ -337,7 +332,6 @@ export function MarketingHome() {
                             <article className={styles.featureCard} data-tone={feature.shot} key={feature.title}>
                                 <FeatureShot kind={feature.shot} />
                                 <div className={styles.featureCopy}>
-                                    <p className={styles.kicker}>{feature.kicker}</p>
                                     <h3>{feature.title}</h3>
                                     <p>{feature.body}</p>
                                 </div>
@@ -396,7 +390,7 @@ export function MarketingHome() {
                     <div className={styles.footerBrand}>
                         <Brand />
                         <p>开源法律 AI 工作台。<br />为把判断留在自己手里的团队。</p>
-                        <p className={styles.copyright}>© 2026 灵迈 LinkMai<br />AGPL-3.0</p>
+                        <p className={styles.copyright}>© 2026 灵迈 LinkMai<br />AGPL 3.0</p>
                     </div>
                     <div className={styles.footerLinks}>
                         <div><h3>产品</h3><Link href="/linkmai/product">能力</Link><Link href="/linkmai/workflows">工作流</Link><Link href="/linkmai/deploy">部署</Link></div>

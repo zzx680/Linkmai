@@ -17,16 +17,15 @@ vi.mock("@/app/contexts/ChatHistoryContext", () => ({
 }));
 vi.mock("@/app/components/shared/AppSidebar", () => ({ AppSidebar: () => <aside>Sidebar</aside> }));
 
-it("preloads account-menu icons in the server loading shell before the menu mounts", () => {
+it("renders the server loading shell without preloading icon images", () => {
     state.loading = true;
     const container = document.createElement("div");
     container.innerHTML = renderToString(<LinkMaiLayout><p>Workspace</p></LinkMaiLayout>);
     expect(container).not.toHaveTextContent("Sidebar");
-    const images = Array.from(container.querySelectorAll('link[rel="preload"][as="image"]'))
-        .map((link) => link.getAttribute("href"));
-    for (const path of ["/icons/settings.svg", "/icons/features/organization.svg", "/icons/sign-out.svg"]) {
-        expect(images).toContainEqual(expect.stringContaining(path));
-    }
+    // Every UI icon is an inline line icon now, so the shell has no image
+    // preloads to warm.
+    const images = container.querySelectorAll('link[rel="preload"][as="image"]');
+    expect(images).toHaveLength(0);
 });
 
 it("hydrates the server loading shell even when auth resolved before this boundary", async () => {

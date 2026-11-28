@@ -40,7 +40,7 @@ describe("web activity blocks", () => {
         expect(icons).toHaveLength(3);
         for (const icon of icons) {
             expect(icon).toHaveAttribute("aria-hidden", "true");
-            expect(icon).toHaveAttribute("alt", "");
+            expect(icon.tagName.toLowerCase()).toBe("svg");
         }
         // The icon is decorative, so the disclosure keeps its text name.
         expect(

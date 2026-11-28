@@ -430,11 +430,8 @@ describe("TRChatPanel header", () => {
         });
         await waitFor(() =>
             expect(
-                completedRow.querySelector("img[aria-hidden='true']"),
-            ).toHaveAttribute(
-                "src",
-                expect.stringContaining("features/chat-complete"),
-            ),
+                completedRow.querySelector('[data-icon="chat-complete"]'),
+            ).not.toBeNull(),
         );
     });
 

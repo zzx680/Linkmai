@@ -734,9 +734,8 @@ describe("MyActivitySettingsPage", () => {
       "items-start",
       "text-left",
     );
-    expect(screen.getByTestId("history-empty-icon")).toHaveAttribute(
-      "src",
-      expect.stringContaining("/icons/features/history.svg"),
+    expect(screen.getByTestId("history-empty-icon").tagName.toLowerCase()).toBe(
+      "svg",
     );
   });
 

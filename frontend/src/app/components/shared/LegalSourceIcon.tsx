@@ -1,12 +1,11 @@
-import type { StaticImageData } from "next/image";
-import { SvgAssetIcon } from "@/app/components/ui/svg-asset-icon";
-import caseLaw from "../../../../public/icons/legal-sources/case-law.svg";
-import legislation from "../../../../public/icons/legal-sources/legislation.svg";
+import { BookMarked, Scale } from "lucide-react";
+import type { ComponentType } from "react";
+import type { LucideProps } from "lucide-react";
 import type { LegalSourceIconKind } from "./documentCapabilities";
 
-const ICONS: Record<LegalSourceIconKind, StaticImageData> = {
-    case: caseLaw,
-    legislation,
+const ICONS: Record<LegalSourceIconKind, ComponentType<LucideProps>> = {
+    case: Scale,
+    legislation: BookMarked,
 };
 
 /** The decorative icon of a legal source, in tabs, title rows and citations. */
@@ -17,12 +16,13 @@ export function LegalSourceIcon({
     kind: LegalSourceIconKind;
     className?: string;
 }) {
+    const Icon = ICONS[kind];
     return (
-        <SvgAssetIcon
-            src={ICONS[kind]}
+        <Icon
             aria-hidden="true"
-            width={14}
-            height={14}
+            focusable="false"
+            data-icon={kind}
+            strokeWidth={1.75}
             className={className}
         />
     );

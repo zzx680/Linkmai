@@ -1,114 +1,81 @@
-import { getImageProps } from "next/image";
-import { preload } from "react-dom";
-import { SvgAssetIcon, type SvgAssetIconProps } from "@/app/components/ui/svg-asset-icon";
-import chat from "../../../../public/icons/features/chat.svg";
-import chatComplete from "../../../../public/icons/features/chat-complete.svg";
-import ide from "../../../../public/icons/features/ide-new.svg";
-import project from "../../../../public/icons/file-system/project-closed.svg";
-import library from "../../../../public/icons/features/library-new.svg";
-import tabularReview from "../../../../public/icons/features/tabular-review.svg";
-import tabularReviewComplete from "../../../../public/icons/features/tabular-review-complete.svg";
-import workflow from "../../../../public/icons/features/workflow.svg";
-import playbook from "../../../../public/icons/features/playbook.svg";
-import connector from "../../../../public/icons/features/connector.svg";
-import organization from "../../../../public/icons/features/organization.svg";
-import settings from "../../../../public/icons/settings.svg";
-import signOut from "../../../../public/icons/sign-out.svg";
+"use client";
 
-type IconProps = Omit<SvgAssetIconProps, "width" | "height">;
+import type { ComponentType } from "react";
+import {
+    BookOpenText,
+    Building2,
+    FileText,
+    Folder,
+    History,
+    ListChecks,
+    LogOut,
+    MessageCircle,
+    Plug,
+    Settings,
+    Sparkles,
+    Table2,
+    Workflow,
+    type LucideProps,
+} from "lucide-react";
 
-const icons = {
-  "features/chat": chat,
-  "features/chat-complete": chatComplete,
-  "features/ide": ide,
-  "file-system/project-closed": project,
-  "features/library": library,
-  "features/tabular-review": tabularReview,
-  "features/tabular-review-complete": tabularReviewComplete,
-  "features/workflow": workflow,
-  "features/playbook": playbook,
-  "features/connector": connector,
-  "features/organization": organization,
-  settings,
-  "sign-out": signOut,
-};
+/**
+ * The app's small UI marks, drawn as rounded line icons in the current text
+ * colour so every surface (sidebar, chips, empty states, tables) reads the
+ * same black-on-light mark and inverts with the theme. They are decorative,
+ * so they stay `aria-hidden` and take one stroke weight at any size.
+ */
+const STROKE = 1.75;
 
-/** Warm navigation and account-menu icons before authentication finishes. */
-export function preloadSidebarIcons() {
-  for (const src of [
-    chat, chatComplete, ide, project, library, tabularReview, tabularReviewComplete, workflow,
-    playbook, settings, organization, signOut,
-  ]) {
-    const { props } = getImageProps({
-      src, alt: "", width: 64, height: 64, unoptimized: true,
-    });
-    preload(props.src, { as: "image", type: "image/svg+xml" });
-  }
+/** Kept as a no-op: the marks are inlined, so there is nothing to preload. */
+export function preloadSidebarIcons() {}
+
+function mark(Icon: ComponentType<LucideProps>, iconName: string) {
+    return function Mark({
+        className,
+        strokeWidth = STROKE,
+        ...props
+    }: LucideProps) {
+        return (
+            <Icon
+                aria-hidden="true"
+                focusable="false"
+                data-icon={iconName}
+                strokeWidth={strokeWidth}
+                className={className ? `shrink-0 ${className}` : "shrink-0"}
+                {...props}
+            />
+        );
+    };
 }
 
-function AppSidebarIcon({ name, ...props }: IconProps & { name: keyof typeof icons }) {
-  return <SvgAssetIcon src={icons[name]} {...props} />;
-}
-
+/** `tone` is accepted for compatibility; the mark itself stays monochrome. */
 export function ChatSkeuoIcon({
-  className,
-  tone = "blue",
-  ...props
-}: IconProps & { tone?: "blue" | "green" }) {
-  return (
-    <AppSidebarIcon
-      name={tone === "green" ? "features/chat-complete" : "features/chat"}
-      className={className}
-      {...props}
-    />
-  );
+    tone: _tone,
+    ...props
+}: LucideProps & { tone?: "blue" | "green" }) {
+    return (
+        <MessageCircle
+            aria-hidden="true"
+            focusable="false"
+            strokeWidth={STROKE}
+            data-icon={_tone === "green" ? "chat-complete" : "chat"}
+            {...props}
+            className={props.className ? `shrink-0 ${props.className}` : "shrink-0"}
+        />
+    );
 }
-
-export function IdeSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/ide" {...props} />;
-}
-
-export function FolderSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="file-system/project-closed" {...props} />;
-}
-
-export function LibrarySkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/library" {...props} />;
-}
-
-export function TabularReviewSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/tabular-review" {...props} />;
-}
-
-export function TabularReviewCompleteIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/tabular-review-complete" {...props} />;
-}
-
-/** The same green tick as a finished review, for a finished playbook run. */
-export function PlaybookRunCompleteIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/tabular-review-complete" {...props} />;
-}
-
-export function WorkflowSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/workflow" {...props} />;
-}
-
-export function PlaybookSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/playbook" {...props} />;
-}
-
-export function ConnectorSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/connector" {...props} />;
-}
-
-export function OrganizationSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="features/organization" {...props} />;
-}
-
-export function SettingsSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="settings" {...props} />;
-}
-
-export function SignOutSkeuoIcon(props: IconProps) {
-  return <AppSidebarIcon name="sign-out" {...props} />;
-}
+export const IdeSkeuoIcon = mark(FileText, "ide");
+export const FolderSkeuoIcon = mark(Folder, "folder");
+export const LibrarySkeuoIcon = mark(BookOpenText, "library");
+export const TabularReviewSkeuoIcon = mark(Table2, "tabular-review");
+export const TabularReviewCompleteIcon = mark(Table2, "tabular-review-complete");
+/** A finished playbook run reads like a finished review. */
+export const PlaybookRunCompleteIcon = mark(Table2, "tabular-review-complete");
+export const WorkflowSkeuoIcon = mark(Workflow, "workflow");
+export const PlaybookSkeuoIcon = mark(ListChecks, "playbook");
+export const ConnectorSkeuoIcon = mark(Plug, "connector");
+export const OrganizationSkeuoIcon = mark(Building2, "organization");
+export const SettingsSkeuoIcon = mark(Settings, "settings");
+export const SignOutSkeuoIcon = mark(LogOut, "sign-out");
+export const HistorySkeuoIcon = mark(History, "history");
+export const SparklesSkeuoIcon = mark(Sparkles, "sparkles");

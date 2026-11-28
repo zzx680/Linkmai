@@ -1,10 +1,10 @@
 "use client";
 
+import { FileText } from "lucide-react";
+
 import { uiText } from "@linkmai/client";
 
 import { useState } from "react";
-import { SvgAssetIcon } from "@/app/components/ui/svg-asset-icon";
-import ide from "../../../../public/icons/features/ide-new.svg";
 import { useRouter } from "next/navigation";
 import { EmptyState } from "@/app/components/ui/empty-state";
 import { PillButtonUI } from "@linkmai/ui";
@@ -40,10 +40,11 @@ export default function IdePage() {
                 <EmptyState
                     className="w-full max-w-md"
                     icon={
-                        <SvgAssetIcon
-                            src={ide}
-                            width={32}
-                            height={32}
+                        <FileText
+                            aria-hidden="true"
+                            focusable="false"
+                            strokeWidth={1.75}
+                            className="h-8 w-8"
                         />
                     }
                     title={uiText("Integrated Drafting Environment")}
