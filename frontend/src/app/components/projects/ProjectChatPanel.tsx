@@ -41,7 +41,8 @@ import {
     type ChatInputHandle,
 } from "@/app/components/assistant/ChatInput";
 import { ChatInputPrompt } from "@/app/components/assistant/ChatInputPrompt";
-import { ResponseSelectionMenuUI, LinkMaiIcon } from "@linkmai/ui";
+import { ResponseSelectionMenuUI } from "@linkmai/ui";
+import Image from "next/image";
 import { ChatPanelHeader } from "@/app/components/shared/ChatPanelHeader";
 import { HeaderActionsMenu } from "@/app/components/shared/HeaderActionsMenu";
 import { ApiKeyMissingPopup } from "@/app/components/popups/ApiKeyMissingPopup";
@@ -62,7 +63,7 @@ import { cn } from "@/app/lib/utils";
 import { userFacingApiError } from "@/app/lib/userFacingError";
 import type { MessageExcerpt } from "@linkmai/client";
 
-const ICON_SIZE = 28;
+const ICON_WIDTH = 113;
 const GAP = 14;
 const DEFAULT_ASSISTANT_BOTTOM_PADDING = 116;
 const ASSISTANT_HEADER_HEIGHT = 48;
@@ -78,7 +79,7 @@ function AssistantGreeting({ username }: { username: string }) {
         if (!profile || !textRef.current) return;
         const h1Width = textRef.current.offsetWidth;
         setIconOffset((h1Width + GAP) / 2);
-        setTextOffset((ICON_SIZE + GAP) / 2);
+        setTextOffset((ICON_WIDTH + GAP) / 2);
     }, [profile]);
 
     useEffect(() => {
@@ -101,7 +102,15 @@ function AssistantGreeting({ username }: { username: string }) {
                             "transform 900ms cubic-bezier(0.25, 0.46, 0.45, 0.94)",
                     }}
                 >
-                    <LinkMaiIcon size={ICON_SIZE} />
+                    <Image
+                        src="/brand/linkmai-logo.png"
+                        alt=""
+                        width={120}
+                        height={30}
+                        priority
+                        aria-hidden="true"
+                        className="h-[28px] w-auto"
+                    />
                 </div>
                 <h1
                     ref={textRef}

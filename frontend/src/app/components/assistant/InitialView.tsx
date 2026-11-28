@@ -6,7 +6,8 @@ import quickActionsIcon from "../../../../public/icons/features/quick-actions.sv
 import { MoreHorizontal } from "lucide-react";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
-import { LinkMaiIcon, LIQUID_GLASS_HOVER_CLASS, LIQUID_GLASS_SUBTLE_CLASS } from "@linkmai/ui";
+import { LIQUID_GLASS_HOVER_CLASS, LIQUID_GLASS_SUBTLE_CLASS } from "@linkmai/ui";
+import Image from "next/image";
 import { ChatInput, type ChatInputHandle } from "./ChatInput";
 import type { Document, Message, QuickAction } from "../shared/types";
 import { zhCN } from "@/app/lib/localization";
@@ -19,7 +20,6 @@ interface InitialViewProps {
     onEditQuickActions: () => void;
 }
 
-const ICON_SIZE = 30;
 export function InitialView({
     onSubmit,
     onDocumentClick,
@@ -61,9 +61,15 @@ export function InitialView({
         <div className="grid h-full w-full grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] px-6">
             <div className="flex min-h-0 items-end justify-center pb-6">
                 <div className="flex w-full max-w-4xl items-center justify-center gap-3 px-0 xl:px-8">
-                    <div className="h-[30px] w-[30px] shrink-0" aria-hidden="true">
-                        <LinkMaiIcon size={ICON_SIZE} />
-                    </div>
+                    <Image
+                        src="/brand/linkmai-logo.png"
+                        alt=""
+                        width={120}
+                        height={30}
+                        priority
+                        aria-hidden="true"
+                        className="h-[30px] w-auto shrink-0"
+                    />
                     <h1 className="min-w-0 text-2xl font-serif font-light leading-relaxed text-gray-900 [overflow-wrap:anywhere] sm:text-4xl">
                         {zhCN.assistant.greeting}{username ? `，${username}` : ""}
                     </h1>
